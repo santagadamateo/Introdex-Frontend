@@ -21,11 +21,14 @@
     Acero: "#B7B7CE",
     Hada: "#D685AD"
   };
+
+  const getOfficialArtwork = (id) =>
+    `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`;
 </script>
 
 <a href={`/pokemons/${pokemon?.id}`} sveltekit:prefetch class="card">
-  {#if pokemon?.imagen}
-    <img src={pokemon.imagen} alt={pokemon?.nombre ?? 'Pokemon'} class="imagen" />
+  {#if pokemon?.id}
+    <img src={getOfficialArtwork(pokemon.id)} alt={pokemon?.nombre ?? 'Pokemon'} class="imagen" />
   {/if}
 
   <h3>{pokemon?.nombre ?? 'Nombre Desconocido'}</h3>
@@ -40,12 +43,12 @@
   </div>
 
   {#if pokemon?.estadisticas}
-  <div class="stats">
-    <div>HP: {pokemon.estadisticas.puntos_de_golpe ?? '-'}</div>
-    <div>ATQ: {pokemon.estadisticas.ataque ?? '-'}</div>
-    <div>DEF: {pokemon.estadisticas.defensa ?? '-'}</div>
-    <div>VEL: {pokemon.estadisticas.velocidad ?? '-'}</div>
-  </div>
+    <div class="stats">
+      <div>HP: {pokemon.estadisticas.puntos_de_golpe ?? '-'}</div>
+      <div>ATQ: {pokemon.estadisticas.ataque ?? '-'}</div>
+      <div>DEF: {pokemon.estadisticas.defensa ?? '-'}</div>
+      <div>VEL: {pokemon.estadisticas.velocidad ?? '-'}</div>
+    </div>
   {/if}
 </a>
 
@@ -60,16 +63,20 @@
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
   cursor: pointer;
   transition: transform 0.2s ease;
+  text-align: center;
 }
 .card:hover {
   transform: translateY(-4px);
 }
 .imagen {
-  width: 100%;
+  width: 150px;
+  height: 150px;
   object-fit: contain;
+  margin-bottom: 0.5rem;
 }
 .tipos {
   display: flex;
+  justify-content: center;
   gap: 0.5rem;
   margin: 0.5rem 0;
 }
@@ -82,7 +89,7 @@
 }
 .stats {
   display: flex;
-  justify-content: space-between;
+  justify-content: space-around;
   font-size: 0.85rem;
   margin-bottom: 0.5rem;
 }

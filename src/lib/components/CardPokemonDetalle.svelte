@@ -22,21 +22,27 @@
     Hada: "#D685AD"
   };
 
-  // Tomamos solo los 3 primeros movimientos de nivel
-  $: movimientosPrincipales = pokemon?.movimientos_nivel?.slice(0, 3) || [];
+  const getOfficialArtwork = (id) =>
+    `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`;
+
+  // Tomamos solo los 3 primeros movimientos (nivel o máquina)
+  const topMovimientos = [
+    ...(pokemon.movimientos_nivel || []),
+    ...(pokemon.movimientos_maquina || [])
+  ].slice(0, 3);
 </script>
 
 <div class="card-detalle">
-  {#if pokemon?.imagen}
-    <img src={pokemon.imagen} alt={pokemon?.nombre} class="imagen" />
+  {#if pokemon?.id}
+    <img src={getOfficialArtwork(pokemon.id)} alt={pokemon.nombre} class="imagen" />
   {/if}
 
-  <h2>{pokemon?.nombre ?? 'Desconocido'} (# {pokemon?.id ?? '-'})</h2>
+  <h2>{pokemon?.nombre ?? "Nombre Desconocido"} (# {pokemon?.id ?? "-"})</h2>
 
   <div class="tipos">
     {#each pokemon?.tipos ?? [] as t}
       <span class="tipo" style="background-color:{tipoColores[t?.nombre] || '#777'}">
-        {t?.nombre}
+        {t?.nombre ?? 'Desconocido'}
       </span>
     {/each}
   </div>
@@ -50,12 +56,12 @@
     </div>
   {/if}
 
-  <h3>Movimientos Principales</h3>
-  {#if movimientosPrincipales.length > 0}
+  <h3>Movimientos principales</h3>
+  {#if topMovimientos.length > 0}
     <ul>
-      {#each movimientosPrincipales as m}
+      {#each topMovimientos as m}
         <li>
-          <strong>{m.nombre}</strong> ({m.tipo.nombre}) - {m.categoria}, Pot: {m.potencia}, Prec: {m.precision}%
+          <strong>{m.nombre}</strong> ({m.tipo?.nombre ?? '-'}) - {m.categoria} - Pot: {m.potencia} - Prec: {m.precision}%
         </li>
       {/each}
     </ul>
@@ -66,42 +72,56 @@
 
 <style>
 .card-detalle {
-  max-width: 500px;
-  margin: 0 auto;
-  padding: 1rem;
   background: white;
   border-radius: 12px;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  padding: 1.5rem;
+  max-width: 400px;
+  margin: 0 auto;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
   text-align: center;
 }
+
 .imagen {
   width: 200px;
   height: 200px;
   object-fit: contain;
   margin-bottom: 1rem;
 }
+
 .tipos {
   display: flex;
   justify-content: center;
   gap: 0.5rem;
   margin-bottom: 1rem;
 }
+
 .tipo {
-  padding: 0.2rem 0.5rem;
+  padding: 0.3rem 0.6rem;
   border-radius: 8px;
   color: white;
   font-weight: bold;
+  font-size: 0.85rem;
 }
+
 .stats {
   display: flex;
   justify-content: space-around;
   margin-bottom: 1rem;
+  font-weight: 500;
 }
+
+h3 {
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+}
+
 ul {
   list-style: none;
   padding: 0;
 }
+
 li {
-  margin-bottom: 0.5rem;
+  text-align: left;
+  margin-bottom: 0.3rem;
 }
 </style>
