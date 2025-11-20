@@ -6,11 +6,9 @@
   export let lastPage = false;
 
   function goToPage(newPage) {
-    // Clonamos los parámetros actuales
     const params = new URLSearchParams($page.url.searchParams);
     params.set("page", newPage);
 
-    // Navegamos a la nueva URL y forzamos recarga de load
     goto(`?${params.toString()}`, { invalidateAll: true });
   }
 

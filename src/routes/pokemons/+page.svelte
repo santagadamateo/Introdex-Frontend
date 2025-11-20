@@ -6,14 +6,12 @@
 
   export let data;
 
-  // Variables reactivas: se actualizan cuando cambia data
   $: pokemons = data.pokemons ?? [];
   $: currentPage = data.page ?? 0;
   $: lastPage = data.lastPage ?? true;
   $: searchQuery = data.search || "";
   $: selectedTipo = data.tipo || "";
 
-  // Filtrado local opcional por tipo
   $: filteredPokemons = pokemons.filter(p => {
     if (!selectedTipo) return true;
     return p.tipos?.some(t => t.id == selectedTipo);
