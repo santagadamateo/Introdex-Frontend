@@ -1,5 +1,6 @@
 <script>
 	import favicon from '$lib/assets/favicon.svg';
+	import "./estilos.css";
 
 	let { children } = $props();
 </script>

@@ -1,2 +1,2 @@
-<h1>Welcome to SvelteKit</h1>
-<p>Visit <a href="https://svelte.dev/docs/kit">svelte.dev/docs/kit</a> to read the documentation</p>
+<h1>¡Bienvenido/a a GogoatDex!</h1>
+<p>Explora el mundo de pokemon, consulta estadisticas detalladas, crea equipos personalizados y más.</p>
