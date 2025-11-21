@@ -7,19 +7,19 @@
 
 <div class="cards">
     <ClickableCard
-        title = "Explorar Pokemon"
+        title = "Explorar Pokemon 🔍"
         description = "Descubre todos los Pokemones con nuestra búsqueda avanzada."
         href="/pokemons"
     ></ClickableCard>
 
     <ClickableCard
-        title = "Gestionar el Dashboard de equipos"
+        title = "Gestionar el Dashboard de equipos 🚀"
         description = "Gestiona tus equipos, sus integrantes y sus movimentos."
         href="/equipos"
     ></ClickableCard>
 
     <ClickableCard
-        title = "Descubrir movimientos"
+        title = "Descubrir movimientos ⚡"
         description = "Obtiene informacion actualizada de todos los movimientos."
         href="/movimientos"
     ></ClickableCard>

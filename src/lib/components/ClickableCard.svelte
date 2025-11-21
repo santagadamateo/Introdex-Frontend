@@ -19,11 +19,11 @@
   
   .card {
     font-family: "Roboto";
-    padding: 1rem;
-    border-radius: 0.75rem;
+    padding: 32px;
+    border-radius: 5px;
     background: #1f1f1f;
     color: white;
-    text-align: left;
+    text-align: center;
     border: 1px solid #333;
     cursor: pointer;
   }
@@ -35,5 +35,11 @@
 
   .title {
     font-size: 20px;
+    padding-bottom: 5%;
+  }
+
+  .description {
+    font-size: 16px;
+    color: gray;
   }
 </style>
