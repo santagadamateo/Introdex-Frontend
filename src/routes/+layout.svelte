@@ -1,6 +1,8 @@
 <script>
 	import favicon from '$lib/assets/favicon.svg';
-	import "./app.css";
+	import Header from '$lib/components/Header.svelte';
+	import "./app.css"
+
 
 	let { children } = $props();
 </script>
@@ -9,4 +11,10 @@
 	<link rel="icon" href={favicon} />
 </svelte:head>
 
-{@render children()}
+<div class="app">
+	<Header/>
+	<main>
+		{@render children()}
+	</main>
+</div>
+
