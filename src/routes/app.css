@@ -3,7 +3,7 @@
 body {
     font-family: "Roboto";
     background-color: #1a1a1a;
-    color: white
+    color: white;
 }
 
 p {
@@ -22,5 +22,4 @@ h1 {
     justify-content: space-around;
     align-items: flex-end;
     height: 200px;
-
 }
