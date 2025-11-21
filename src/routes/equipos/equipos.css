@@ -1,0 +1,66 @@
+h1 {
+    font-size: 2rem;
+    text-align: center;
+    margin: 1rem 0;
+    color: #333;
+    font-weight: 700;
+}
+
+h2 {
+    margin: 0 0 .5rem 0;
+    font-size: 1.4rem;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1rem;
+}
+
+.form-crear {
+    margin-top: 2rem;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.banner-exito {
+    background: #c8ffda;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+    font-weight: bold;
+}
+
+/* Contenedor que envuelve la card y el botón */
+.card-wrapper {
+    position: relative;
+}
+
+/* FORM flotando arriba a la derecha */
+.remove-form {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    z-index: 5;
+    margin: 0;
+    padding: 0;
+}
+
+/* Botón rojo */
+.remove-btn {
+    background: #ff4d4d;
+    border: none;
+    color: white;
+    font-size: 0.9rem;
+    font-weight: bold;
+    border-radius: 50%;
+    width: 26px;
+    height: 26px;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.remove-btn:hover {
+    background: #ff1f1f;
+}
