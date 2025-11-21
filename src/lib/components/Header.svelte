@@ -13,7 +13,7 @@
         justify-content: space-between;
         align-items: center;
         height: 80px;
-        background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+        background: linear-gradient(135deg, #1a1a1a 0%, #222222 100%);
         border-bottom: 1px solid #4a5568;
         padding: 0 10%;
     }
