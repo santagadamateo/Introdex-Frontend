@@ -14,7 +14,7 @@
             description={movimiento.efecto}
             poder={movimiento.potencia}
             precision={movimiento.precision}
-            tipo={movimiento.tipo.nombre}
+            tipo={movimiento.tipo.nombre.toUpperCase()}
             >
             </CardMovimiento>
         {/each}
@@ -23,8 +23,11 @@
 
 <style>
     .lista {
+        width: 50%;
+        margin: 0 auto;
         display: grid;
-        grid-template-columns: repeat(3, 25%);
+        grid-template-columns: repeat(3, 33%);
+        gap: 25px;   
     }
 
     .center_panel {

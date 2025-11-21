@@ -4,13 +4,16 @@
 
     export let nombre;
     export let tipo;
-    export let tipo_id;
     export let id;
     export let poder;
     export let precision;
     export let description;
 
-    let tipoclase = `tipo-${tipo_id}`
+    function normalizar(str) {
+        return str.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
+
+    let tipoclase = `tipo-${normalizar(tipo)}`
 </script>
 
 <button
@@ -19,7 +22,7 @@
 >
     <div class="detalle_main">
         <div class="nombre">{nombre}</div>
-        <div class={tipoclase}>{tipo}</div>
+        <div class="tipo {tipoclase}">{tipo}</div>
     </div>
     <div class="detalle_grupo">
         <div class="detalle"> 
@@ -54,9 +57,10 @@
     .detalle {
         border: 1px solid #333;
         padding: 15px;
-        margin: 25px;
         border-radius: 8px;
-        width: 100%;
+        width: 50%;
+        margin-top: 10px;
+        margin-bottom: 10px;
     }
 
     .detalle_title {
@@ -72,4 +76,13 @@
         justify-content: center;
     }
 
+    .tipo {
+        font-size: 14px;
+        text-shadow: 0px 2px 7px rgba(0, 0, 0, 0.6);
+
+        padding: 10px;
+        border-radius: 10px;
+        width: 75px;
+        box-shadow: 0px 2px 7px rgba(0, 0, 0, 0.6);
+    }
 </style>
