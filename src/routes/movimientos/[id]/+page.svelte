@@ -15,26 +15,26 @@
 <div class="distribucion panel">
     <div>
         <h2>Informacion</h2>
-        <table class="tableElement">
+        <table class="tableVertical">
                 <tbody>
                 <tr>
-                    <td class="title">Tipo</td>
+                    <td class="tableTitle">Tipo</td>
                     <td class="tipo {tipoclase}">{ data.movimiento.tipo.nombre }</td>
                 </tr>
                 <tr>
-                    <td class="title">Categoria</td>
+                    <td class="tableTitle">Categoria</td>
                     <td>{ data.movimiento.categoria }</td>
                 </tr>
                 <tr>
-                    <td class="title">Potencia</td>
+                    <td class="tableTitle">Potencia</td>
                     <td>{ data.movimiento.potencia ? data.movimiento.potencia : "-" }</td>
                 </tr>
                 <tr>
-                    <td class="title">Precision</td>
+                    <td class="tableTitle">Precision</td>
                     <td>{ data.movimiento.precision ? data.movimiento.precision : "-"}</td>
                 </tr>
                 <tr>
-                    <td class="title">PP</td>
+                    <td class="tableTitle">PP</td>
                     <td>{ data.movimiento.usos }</td>
                 </tr>
                 </tbody>
@@ -76,23 +76,5 @@
 </div>
 
 <style>
-    .tableElement {
-        font-size: 18px;
-        width: 30%;
-    }
-
-    .tableElement td{
-        padding: 0px 9px;
-    }
-
-    .title {
-        text-align: right;
-        color: gray;
-        font-size: 17px;
-    }
-
-    .tipo {
-        display: flex;
-        justify-content: center;
-    }
+    
 </style>

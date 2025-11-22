@@ -1,11 +1,32 @@
 <script>
   import { onMount } from "svelte";
-  import CardPokemonDetalle from "$lib/components/CardPokemonDetalle.svelte";
   import { page } from "$app/stores";
+  import { mayusPrimera, normalizar } from "$lib/components/utils.js";
+  import "../../tipo_style.css"
 
   export let data;
 
+  const getOfficialArtwork = (id) =>
+    `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`;
+  
   let pokemon = data.pokemon;
+
+  const labels = {
+    ataque: "Ataque",
+    defensa: "Defensa",
+    puntos_de_golpe: "PS",
+    ataque_especial: "Atq. Esp.",
+    defensa_especial: "Def. Esp.",
+    velocidad: "Velocidad",
+  }
+
+  const estadisticas = Object.entries(pokemon.estadisticas).map( ([key, value]) => (
+    {
+      nombre: labels[key],
+      valor: value
+    }
+  ));
+
 </script>
 
 <!-- Botón Volver -->
@@ -15,18 +36,88 @@
   </button>
 </div>
 
-<h1>Detalle de {pokemon?.nombre ?? 'Pokemon'}</h1>
+<h1>{ mayusPrimera(pokemon?.nombre ?? 'Pokemon') }</h1>
 
 {#if pokemon}
-  <CardPokemonDetalle {pokemon} />
+<div class="distribucion">
+  <div class="columna">
+    <div>
+      <img src={getOfficialArtwork(pokemon.id)} alt={pokemon.nombre} class="imagen" />
+    </div>
+
+    <div>
+      <table class="tableVertical">
+        <tbody>
+          <tr>
+            <td class="tableTitle">Pokedex</td>
+            <td>#{ pokemon.id }</td>
+          </tr>
+          <tr>
+            <td class="tableTitle">Tipos</td>
+            <td>
+              {#each pokemon?.tipos ?? [] as tipo}
+                <span class="tipo tipo-{normalizar(tipo.nombre)}">{tipo.nombre}</span>
+              {/each}
+            </td>
+          </tr>
+          <tr>
+            <td class="tableTitle">Peso</td>
+            <td>{ pokemon.peso / 10 }kg</td>
+          </tr>
+          <tr>
+            <td class="tableTitle">Altura</td>
+            <td>{ pokemon.altura / 10 }m</td>
+          </tr>
+      </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="columna" style="width: 100%;">
+  <h2>Stats base</h2>
+    <div>
+      {#each estadisticas as estadistica}
+      <div class="label">{estadistica.nombre}</div>
+      <div class="valor">{estadistica.valor}</div>
+      <div class="bar">
+        <div class="relleno" style="width: {estadistica.valor * 100 / 255}%;"></div>
+      </div>
+      {/each}
+    </div>
+  </div>
+</div>
+
 {:else}
   <p>Cargando información del Pokémon...</p>
 {/if}
 
 <style>
-h1 {
-  text-align: center;
-  margin-bottom: 1rem;
+.stat {
+  margin-bottom: 10px;
+}
+
+.bar {
+  width: 500px;
+  background-color: gray;
+  border-radius: 6px;
+}
+
+.relleno {
+  height: 12px;
+  background: white;
+  border-radius: 6px;
+}
+
+.tipo {
+  display: flex;
+  justify-content: center;
+  padding: 3px;
+}
+
+.columna {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
 }
 
 .volver-container {

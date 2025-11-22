@@ -68,3 +68,18 @@ h2 {
   transform: scale(1.05);
   transition: transform 0.1s ease;
 }
+
+.tableVertical {
+    font-size: 18px;
+    width: 30%;
+}
+
+.tableVertical td{
+    padding: 0px 9px;
+}
+
+.tableTitle {
+    text-align: right;
+    color: gray;
+    font-size: 17px;
+}

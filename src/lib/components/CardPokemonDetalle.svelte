@@ -22,9 +22,6 @@
     Hada: "#D685AD"
   };
 
-  const getOfficialArtwork = (id) =>
-    `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`;
-
   // Tomamos solo los 3 primeros movimientos (nivel o máquina)
   const topMovimientos = [
     ...(pokemon.movimientos_nivel || []),
