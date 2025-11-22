@@ -1,18 +1,15 @@
 <script>
     import { goto } from "$app/navigation";
     import "./card_style.css";
-    import "./tipo_style.css";
-
+    import "../../routes/tipo_style.css";
+    import { normalizar } from "./utils.js"
+    
     export let nombre;
     export let tipo;
     export let id;
     export let poder;
     export let precision;
     export let description;
-
-    function normalizar(str) {
-        return str.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-    }
 
     poder = poder ? poder : "-";
     precision = precision ? precision : "-"
@@ -82,15 +79,5 @@
         font-size: 18px;
         display: flex;
         justify-content: center;
-    }
-
-    .tipo {
-        font-size: 14px;
-        text-shadow: 0px 2px 7px rgba(0, 0, 0, 0.6);
-
-        padding: 10px;
-        border-radius: 10px;
-        width: 75px;
-        box-shadow: 0px 2px 7px rgba(0, 0, 0, 0.6);
     }
 </style>

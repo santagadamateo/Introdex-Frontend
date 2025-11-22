@@ -11,12 +11,12 @@
 <h1>Base de Movimientos</h1>
 
 <div class="distribucion panel">
-    <div class="columna">
+    <div>
         <div class="panelNombre">Buscar por nombre</div>
         <Search/>
     </div>
 
-    <div class="columna">
+    <div>
         <div class="panelNombre">Filtrar por tipo</div>
         <DropdownFilter
             defaultText="Todos los tipos"
