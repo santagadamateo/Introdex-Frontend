@@ -2,7 +2,7 @@
     <nav style="display: flex; justify-content: space-around; align-items: center;">
         <a class="nav-button" href="/">Inicio</a>
         <a class="nav-button" href="/pokemon">Pokemon</a>
-        <a class="nav-button" href="/equipos">Equipos</a>
+        <a class="nav-button" href="/equipo">Equipos</a>
         <a class="nav-button" href="/movimiento">Movimientos</a>
     </nav>
 </header>
@@ -17,6 +17,7 @@
         border-bottom: 1px solid #4a5568;
         padding: 0 10%;
     }
+
     .nav-button {
         display: flex;
         justify-content: center;
@@ -28,6 +29,7 @@
         font-size: 18px;
         text-decoration: none;
         border-radius: 12px;
+        border: 1px solid black;
     }
     .nav-button:hover {
         background: #5a5c5e;

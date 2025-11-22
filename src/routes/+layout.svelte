@@ -1,5 +1,8 @@
 <script>
-	import Header from "$lib/components/Header.svelte";
+	import favicon from '$lib/assets/favicon.svg';
+	import Header from '$lib/components/Header.svelte';
+	import "./app.css"
+
 
 	let { children } = $props();
 </script>
@@ -13,3 +16,4 @@
 		{@render children()}
 	</main>
 </div>
+
