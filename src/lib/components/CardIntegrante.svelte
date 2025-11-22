@@ -1,6 +1,7 @@
 <script>
   export let integrante;
 
+  import "./card1.css"
   const tipoColores = {
     Normal: "#A8A77A",
     Fuego: "#EE8130",
@@ -25,14 +26,15 @@
   const getArtwork = (url) => url ?? "";
 </script>
 
-<div class="card">
-  <img src={getArtwork(integrante.pokemon?.imagen)} class="imagen" alt="Imagen de pokemon"/>
 
+  <div class="card_pokemon">
+  <img src={getArtwork(integrante.pokemon?.imagen)} class="imagen" alt="Imagen de pokemon"/>
+  
   <h3>{integrante.pokemon?.nombre ?? "Pokémon"}</h3>
   <small># {integrante.pokemon?.id}</small>
-
+  
   <p><strong>Apodo:</strong> {integrante.apodo}</p>
-
+  
   <div class="tipos">
     {#each integrante.pokemon?.tipos ?? [] as t}
       <span class="tipo" style="background-color:{tipoColores[t?.nombre] || '#777'}">
@@ -40,7 +42,7 @@
       </span>
     {/each}
   </div>
-
+  
   <div class="movs">
     <strong>Movimientos:</strong>
     {#if integrante.movimientos.length === 0}
@@ -53,21 +55,10 @@
       </ul>
     {/if}
   </div>
-</div>
+  </div>
 
 <style>
-.card {
-  display: block;
-  text-decoration: none;
-  color: inherit;
-  background: white;
-  border-radius: 12px;
-  padding: 1rem;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-  cursor: pointer;
-  transition: transform 0.2s ease;
-  text-align: center;
-}
+
 .imagen {
   width: 150px;
   height: 150px;

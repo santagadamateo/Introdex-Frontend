@@ -41,5 +41,20 @@ export const actions = {
             error(response.status, 'Algo falló');
         }
     },
+    editar: async ({ request, params}) => {
+        const data = await request.formData();
+
+        let url = new URL(`http://localhost:8000/api/equipo/${params.id}`)
+
+        const response = await fetch(url, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({nombre:data.get("nuevo_nombre")})
+        });
+        if (!response.ok) {
+            error(response.status, 'Algo falló');
+        }
+    },
+    
 
 }
