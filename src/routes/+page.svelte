@@ -1,6 +1,5 @@
 <script>
     import ClickableCard from "$lib/components/ClickableCard.svelte";
-    import "./app.css"
 </script>
 
 <h1>¡Bienvenido/a a GogoatDex!</h1>

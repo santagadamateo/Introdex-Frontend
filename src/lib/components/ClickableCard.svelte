@@ -7,7 +7,7 @@
   export let href = "/";
 </script>
 
-<button onclick={goto(href)} class="card_pokemon">
+<button onclick={goto(href)} class="card">
     <div class="title">{title}</div>
     <div class="description">{description}</div>
 </button>
