@@ -3,7 +3,11 @@
 body {
     font-family: "Roboto";
     background-color: #1a1a1a;
+<<<<<<< HEAD
     color: white;
+=======
+    color: rgb(255, 255, 255)
+>>>>>>> parte3
 }
 
 p {

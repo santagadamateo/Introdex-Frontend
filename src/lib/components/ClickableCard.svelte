@@ -7,12 +7,9 @@
   export let href = "/";
 </script>
 
-<button
-  onclick={goto(href)}
-  class="card"
->
-  <div class="title">{title}</div>
-  <div class="description">{description}</div>
+<button onclick={goto(href)} class="card_pokemon">
+    <div class="title">{title}</div>
+    <div class="description">{description}</div>
 </button>
 
 <style>
@@ -20,6 +17,4 @@
     font-size: 20px;
     padding-bottom: 5%;
   }
-
-  
 </style>
