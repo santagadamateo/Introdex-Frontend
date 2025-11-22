@@ -1,4 +1,5 @@
 <script>
+    import { goto } from "$app/navigation";
     import "./card_style.css";
     import "./tipo_style.css";
 
@@ -16,16 +17,16 @@
     poder = poder ? poder : "-";
     precision = precision ? precision : "-"
 
-    $: tipoclase = `tipo-${normalizar(tipo)}`
+    $: tipoclase = `tipo-${normalizar(tipo.nombre)}`
 </script>
 
 <button
-  onclick={goto(id)}
+  onclick={goto(`/movimientos/${id}`)}
   class="card"
 >
     <div class="detalle_main">
         <div class="nombre">{nombre}</div>
-        <div class="tipo {tipoclase}">{tipo}</div>
+        <div class="tipo {tipoclase}">{tipo.nombre.toUpperCase()}</div>
     </div>
     <div class="detalle_grupo">
         <div class="detalle"> 
@@ -41,6 +42,10 @@
 </button>
 
 <style>
+    .card {
+        width: 31%;
+    }
+
     .nombre {
         font-size: 18px;
         display: flex;

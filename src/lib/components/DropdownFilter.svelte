@@ -36,16 +36,38 @@
     </button>
 
     {#if abierto}
-        <button class="card" onclick={resetFiltro}>
-            {defaultText}
-        </button>
+        <div class="menu">
+            <button class="card" onclick={resetFiltro}>
+                {defaultText}
+            </button>
 
-        <div class="dropdown">
             {#each opciones as item}
-                <button class="card" onclick={() => goToPage(item)}>
+                <button class="card option" onclick={() => goToPage(item)}>
                     {item.nombre}
                 </button>
             {/each}
-            </div>
+        </div>
     {/if}
 </div>
+
+<style>
+  .dropdown {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  .card {
+    padding: 0.5rem 7rem;
+  }
+
+  .option {
+    border-radius: 0;
+  }
+
+  .menu {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+  }
+</style>

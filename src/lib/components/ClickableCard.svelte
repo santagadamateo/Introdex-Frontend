@@ -21,8 +21,5 @@
     padding-bottom: 5%;
   }
 
-  .description {
-    font-size: 16px;
-    color: gray;
-  }
+  
 </style>

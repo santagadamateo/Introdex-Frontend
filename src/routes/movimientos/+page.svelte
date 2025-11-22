@@ -2,25 +2,39 @@
     import CardMovimiento from '$lib/components/CardMovimiento.svelte';
     import Pagination from '$lib/components/Pagination.svelte';
     import DropdownFilter from '$lib/components/DropdownFilter.svelte';
+    import Search from '$lib/components/Search.svelte';
+    import "../app.css"
+
     let { data } = $props();
 </script>
 
 <h1>Base de Movimientos</h1>
 
-<DropdownFilter
-    defaultText="Todos los tipos"
-    opciones={data.tipos}
-    targetParam="tipo"
-/>
+<div class="distribucion panel">
+    <div class="columna">
+        <div class="panelNombre">Buscar por nombre</div>
+        <Search/>
+    </div>
 
-<div class="lista">
+    <div class="columna">
+        <div class="panelNombre">Filtrar por tipo</div>
+        <DropdownFilter
+            defaultText="Todos los tipos"
+            opciones={data.tipos}
+            targetParam="tipo"
+        />
+    </div>
+</div>
+
+<div class="distribucion lista">
     {#each data.movimientos as movimiento}
         <CardMovimiento
         nombre={movimiento.nombre}
         description={movimiento.efecto}
         poder={movimiento.potencia}
         precision={movimiento.precision}
-        tipo={movimiento.tipo.nombre.toUpperCase()}
+        tipo={movimiento.tipo}
+        id={movimiento.id}
         />
     {/each}
 </div>
@@ -30,13 +44,3 @@
     pageSize={data.pageSize}
     lastPage={data.lastPage}
 />
-
-<style>
-    .lista {
-        width: 65%;
-        margin: 0 auto;
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 2.25rem;   
-    }
-</style>

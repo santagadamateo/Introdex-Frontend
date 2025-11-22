@@ -55,9 +55,9 @@
   }
   button {
     background-color: rgba(51, 51, 51, 0.05);
+    border: 1px solid #ccc;
     border-radius: 8px;
-    border-width: 0;
-    color: #333333;
+    color: #ffffff;
     cursor: pointer;
     font-size: 14px;
     font-weight: 500;
@@ -66,5 +66,6 @@
   }
   button:hover {
     background-color: #f5f5f5;
+    color: #1a1a1a;
   }
 </style>
