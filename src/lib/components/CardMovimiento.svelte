@@ -13,7 +13,10 @@
         return str.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
     }
 
-    let tipoclase = `tipo-${normalizar(tipo)}`
+    poder = poder ? poder : "-";
+    precision = precision ? precision : "-"
+
+    $: tipoclase = `tipo-${normalizar(tipo)}`
 </script>
 
 <button

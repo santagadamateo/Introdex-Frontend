@@ -1,9 +1,9 @@
 <header>
     <nav style="display: flex; justify-content: space-around; align-items: center;">
         <a class="nav-button" href="/">Inicio</a>
-        <a class="nav-button" href="/pokemon">Pokemon</a>
-        <a class="nav-button" href="/equipo">Equipos</a>
-        <a class="nav-button" href="/movimiento">Movimientos</a>
+        <a class="nav-button" href="/pokemons">Pokemon</a>
+        <a class="nav-button" href="/equipos">Equipos</a>
+        <a class="nav-button" href="/movimientos">Movimientos</a>
     </nav>
 </header>
 
