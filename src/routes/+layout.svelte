@@ -8,11 +8,10 @@
 </script>
 
 <svelte:head>
-	<link rel="icon" href={favicon} />
 </svelte:head>
 
 <div class="app">
-	<Header/>
+	<Header />
 	<main>
 		{@render children()}
 	</main>

@@ -1,0 +1,32 @@
+.card_pokemon {
+    font-family: "Roboto";
+    padding: 32px;
+    border-radius: 5px;
+    background: #1f1f1f;
+    color: white;
+    text-align: center;
+    cursor: pointer;
+}
+
+.card_pokemon:hover {
+    background: #292929;
+    transform: translateY(-2px);
+}
+
+.card_equipo{
+    font-family: "Roboto";
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: #1f1f1f;
+    border-radius: 5px;
+    padding: 2rem;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    text-align: center;
+}
+
+.card_equipo:hover {
+    background: #292929;
+    transform: translateY(-4px);
+}
