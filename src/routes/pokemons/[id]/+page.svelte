@@ -1,10 +1,16 @@
 <script>
   import { onMount } from "svelte";
+  import CardPokemonDetalle from "$lib/components/CardPokemonDetalle.svelte";
   import { page } from "$app/stores";
   import { mayusPrimera, normalizar } from "$lib/components/utils.js";
   import "../../tipo_style.css"
   import MovimientosMetodo from "$lib/components/MovimientosMetodo.svelte";
   export let data;
+
+  /* Hay un problema con la recursion y es que el PokemonBasicPublic del
+  endpoint no tiene las preevoluciones ni evoluciones cargadas
+  
+  Por ahora queda sin implementar
 
   function getRoot(pokemon) {
     if (!pokemon.preevolucion) {
@@ -26,16 +32,18 @@
     linea[i] = linea[i] || []
     linea[i].push(actual)
 
+    console.log(actual)
     for (let evolucion of actual.evoluciones) {
       _buildEvolutionLine(evolucion, i + 1, linea)
     }
-  }
+  }*/
 
   const getOfficialArtwork = (id) =>
     `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`;
   
   let pokemon = data.pokemon;
   console.log(pokemon.evoluciones)
+  //let evolution_line = buildEvolutionLine(pokemon)
   
   const labels = {
     ataque: "Ataque",
@@ -54,6 +62,7 @@
   ));
 
   console.log(Object.keys(pokemon))
+  console.log(pokemon.evoluciones)
 </script>
 
 <!-- Botón Volver -->
@@ -63,7 +72,7 @@
   </button>
 </div>
 
-<h1>{ mayusPrimera(pokemon?.nombre ?? 'Pokemon') }</h1>
+<h1>Detalle de {mayusPrimera(pokemon?.nombre ?? 'Pokemon')}</h1>
 
 {#if pokemon}
 <div class="distribucion">
@@ -114,11 +123,17 @@
   </div>
 </div>
 
-<div class="distribucion panel">
-  <h2>Linea evolutiva</h2>
-  {#each pokemon.evoluciones as evolucion}
-  <img href="pokemons/{evolucion.id}" src={getOfficialArtwork(evolucion.id)} alt={evolucion.nombre} class="imagen" />
-  {/each}
+<div class="distribucion">
+  <h2>Evoluciones</h2>
+  <div>
+    {#if pokemon.evoluciones.length === 0}
+      <p>{mayusPrimera(pokemon.nombre)} no tiene evoluciones</p>
+    {:else}
+    {#each pokemon.evoluciones as evolucion}
+      <img href="/pokemons/{evolucion.id}" src={getOfficialArtwork(evolucion.id)} alt={evolucion.nombre} class="imagen" />
+    {/each}
+    {/if}
+  </div>
 </div>
 
 <div class="distribucion panel">
@@ -137,38 +152,14 @@
   lista={pokemon.movimientos_huevo}
   />
 </div>
-
 {:else}
   <p>Cargando información del Pokémon...</p>
 {/if}
 
 <style>
-.stat {
-  margin-bottom: 10px;
-}
-
-.bar {
-  width: 500px;
-  background-color: gray;
-  border-radius: 6px;
-}
-
-.relleno {
-  height: 12px;
-  background: white;
-  border-radius: 6px;
-}
-
-.tipo {
-  display: flex;
-  justify-content: center;
-  padding: 3px;
-}
-
-.columna {
-  display: flex;
-  align-items: center;
-  flex-direction: column;
+h1 {
+  text-align: center;
+  margin-bottom: 1rem;
 }
 
 .volver-container {
