@@ -3,33 +3,84 @@
     import "../../../equipos.css";
     import CardIntegranteFull from "$lib/components/CardIntegranteFull.svelte";
     import Typeahead from "$lib/components/Typeahead.svelte";
+
     let { data } = $props();
+
     let editar = $state(false);
 
-    let movimientoSeleccionado = $state(null);
+    // Estado para editar
     let integrante = $state({
         apodo: "",
         movimientos: [],
     });
+
     function agregarMovimiento() {
         integrante.movimientos.push(null);
     }
-    function quitarMovimiento(index) {
-        integrante.movimientos.splice(index, 1);
+
+    function quitarMovimiento(i) {
+        integrante.movimientos.splice(i, 1);
     }
+
+    // Estado para agregar movimiento nuevo
+    let movimientoSeleccionado = $state(null);
 </script>
 
-<button class="editar-btn" onclick={(editar = !editar)}> ✏️</button>
 
-{#if editar}
-    <form action="?/create" method="POST" class="form-crear">
-        <label>
-            Nuevo apodo:
-            <input name="nuevo_apodo" autocomplete="off" />
-        </label>
-        <input
+<div class="layout">
+    <div class="left">
+        <CardIntegranteFull integrante={data.integrante} />
+    </div>
+    
+    <div class="right">
+        <h2>Agregar Movimiento</h2>
+        
+        <form action="?/agregarMovimiento" method="POST" class="add-move-form">
+            <label class="label-block">
+                Buscar movimiento:
+                <Typeahead
+                endpoint="http://localhost:8000/api/movimientos"
+                searchProperty="nombre_parcial"
+                placeholder="Ej: 'Lanza llamas'"
+                handleSelect={(m) => (movimientoSeleccionado = m)}
+                />
+            </label>
+            
+            {#if movimientoSeleccionado}
+            <div class="preview">
+                <strong>Movimiento seleccionado:</strong>
+                <div class="preview-name">
+                        {movimientoSeleccionado.nombre}
+                    </div>
+                </div>
+            {/if}
+            
+            <input
             type="hidden"
-            name="movimientos"
+            name="movimiento_id"
+            value={movimientoSeleccionado ? movimientoSeleccionado.id : ""}
+            />
+                
+            <button
+            type="submit"
+            class="editar-btn"
+            disabled={!movimientoSeleccionado}
+            >
+            Agregar
+        </button>
+    </form>
+</div>
+</div>
+
+<button class="editar-btn" onclick={(editar = !editar)}> ✏️</button>
+{#if editar}
+<form action="?/create" method="POST" class="form-crear">
+    <label>
+        Nuevo apodo: <input name="nuevo_apodo" autocomplete="off" />
+    </label>
+    <input
+    type="hidden"
+    name="movimientos"
             value={JSON.stringify(integrante.movimientos)}
         />
         <div>
@@ -50,8 +101,7 @@
                         onclick={() => quitarMovimiento(index)}
                     >
                         Quitar Movimiento
-                    </button>
-                    <label for="Movimiento-id-{index}">Id:</label>
+                    </button> <label for="Movimiento-id-{index}">Id:</label>
                     <input
                         id="Movimeinto-id-{index}"
                         type="number"
@@ -64,44 +114,8 @@
         </div>
         <button type="button" onclick={agregarMovimiento}>
             Agregar Movimiento
-        </button>
-        <button class="form-crear">Actualizar</button>
+        </button> <button class="form-crear">Actualizar</button>
     </form>
 {/if}
-
-<div class="layout">
-    <!-- Izquierda: tarjeta -->
-    <div class="left">
-        <CardIntegranteFull integrante={data.integrante} />
-    </div>
-
-    <!-- Derecha: formulario de agregar movimiento -->
-    <div class="right">
-        <h2>Agregar Movimiento</h2>
-
-        <form action="?/agregarMovimiento" method="POST">
-            <label>
-                Buscar movimiento:
-                <Typeahead 
-                    endpoint="http://localhost:8000/api/movimientos"
-                    searchProperty="nombre_parcial"
-                    placeholder="Ej: 'Lanza llamas'"
-                    handleSelect={(m) => movimientoSeleccionado = m.id}
-                />
-            </label>
-
-            <!-- Campo oculto con el id final -->
-            <input type="hidden" name="movimiento_id" value={movimientoSeleccionado} />
-
-            <button type="submit" class="editar-btn" disabled={!movimientoSeleccionado}>
-                Agregar
-            </button>
-        </form>
-    </div>
-</div>
-
 <style>
-
-
 </style>
-
