@@ -3,7 +3,7 @@
 body {
     font-family: "Roboto";
     background-color: #1a1a1a;
-    color: rgb(255, 255, 255)
+    color: white
 }
 
 p {
@@ -15,6 +15,13 @@ p {
 h1 {
     display: flex;
     justify-content: center;
+    margin-top: 45px;
+}
+
+h2 {
+    display: flex;
+    justify-content: left;
+    margin-top: 25px;
 }
 
 .cards {
@@ -22,5 +29,42 @@ h1 {
     justify-content: space-around;
     align-items: flex-end;
     height: 200px;
+}
 
+.distribucion {
+    width: 65%;
+    margin: 0 auto;
+    display: flex;
+}
+
+.lista {
+    flex-flow: wrap;
+    justify-content: left;
+    gap: 2rem;
+}
+
+.panel {
+    justify-content: space-between;
+}
+
+.panelNombre {
+    font-family: "Roboto";
+    padding: 6px 0px;
+}
+
+.card {
+  font-family: "Roboto";
+  padding: 32px;
+  border-radius: 5px;
+  background: #1f1f1f;
+  color: white;
+  text-align: center;
+  border: 1px solid #333;
+  cursor: pointer;
+}
+
+.card:hover {
+  background: #292929;
+  transform: scale(1.05);
+  transition: transform 0.1s ease;
 }
