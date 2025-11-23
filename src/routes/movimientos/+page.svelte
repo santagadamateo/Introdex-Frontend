@@ -3,9 +3,17 @@
     import Pagination from '$lib/components/Pagination.svelte';
     import DropdownFilter from '$lib/components/DropdownFilter.svelte';
     import Search from '$lib/components/Search.svelte';
+    import { page } from '$app/stores';
+    import { enhance } from '$app/forms';
     import "../app.css"
 
     let { data } = $props();
+    let tipoSeleccionado = $state(null);
+    let searchTerm = $state('');
+    $effect(() => {
+        tipoSeleccionado = $page.url.searchParams.get('tipo');
+        searchTerm = $page.url.searchParams.get('search') || '';
+    })
 </script>
 
 <h1>Base de Movimientos</h1>

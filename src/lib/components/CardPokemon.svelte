@@ -56,7 +56,7 @@
 .card {
   display: block;
   text-decoration: none;
-  color: inherit;
+  color: rgb(100, 97, 97);
   background: white;
   border-radius: 12px;
   padding: 1rem;
