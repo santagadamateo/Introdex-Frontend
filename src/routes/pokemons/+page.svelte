@@ -3,6 +3,7 @@
   import CardPokemon from "$lib/components/CardPokemon.svelte";
   import Search from "$lib/components/Search.svelte";
   import Pagination from "$lib/components/Pagination.svelte";
+  import DropdownFilter from "$lib/components/DropdownFilter.svelte";
 
   export let data;
 
@@ -22,12 +23,11 @@
 
 <div class="filtros">
   <Search bind:query={searchQuery} placeholder="Buscar por nombre" />
-  <select bind:value={selectedTipo}>
-    <option value="">Todos los tipos</option>
-    {#each data.tipos ?? [] as t}
-      <option value={t.id}>{t.nombre}</option>
-    {/each}
-  </select>
+  <DropdownFilter
+    opciones={data.tipos ?? []}
+    defaultText="Todos los tipos"
+    targetParam="tipo"
+  />
 </div>
 
 <Grid items={filteredPokemons} columns={4} let:item>
@@ -35,3 +35,14 @@
 </Grid>
 
 <Pagination {currentPage} {lastPage} />
+
+
+<style>
+  .filtros {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    gap: 1rem;
+  }
+</style>

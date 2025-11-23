@@ -73,6 +73,7 @@
 <style>
 .card-detalle {
   background: white;
+  color: rgb(100, 97, 97);
   border-radius: 12px;
   padding: 1.5rem;
   max-width: 400px;
