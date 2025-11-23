@@ -16,16 +16,17 @@
     }
 
     let pokemon_id = $state(0);
+    let pokemon_seleccionado = $state(null);
 
     function seleccionarPokemon(p) {
         pokemon_id = p.id;
+        pokemon_seleccionado = p;
     }
 </script>
 
 {#if exito}
     <div class="banner-exito">✅ Integrante creado con éxito</div>
 {/if}
-
 <button class="editar-btn" onclick={(editar = !editar)}> ✏️</button>
 
 <h1>{data.equipo.nombre}</h1>
@@ -58,7 +59,7 @@
             <input name="apodo" autocomplete="off" />
         </label>
 
-        <input name="pokemon_id" bind:value={pokemon_id} />
+        <input type="hidden" name="pokemon_id" bind:value={pokemon_id} />
 
         <input type="hidden" name="id_equipo" value={data.equipo.id} />
         <button class="form-crear">Crear Integrante</button>
@@ -73,6 +74,12 @@
         </form>
     {/if}
 </div>
+{#if pokemon_seleccionado}
+    <div class="preview-pokemon">
+        Pokemon Seleccionado: <strong>{pokemon_seleccionado.nombre}</strong>
+        (#{pokemon_seleccionado.id})
+    </div>
+{/if}
 
 <Typeahead
     endpoint="http://localhost:8000/api/pokemon/"
@@ -82,6 +89,14 @@
     handleSelect={seleccionarPokemon}
 />
 
-
 <style>
+    .preview-pokemon {
+        background: #222;
+        border-left: 4px solid #4caf50;
+        padding: 10px;
+        margin-bottom: 10px;
+        color: #ddd;
+        border-radius: 4px;
+        font-size: 0.9rem;
+    }
 </style>
