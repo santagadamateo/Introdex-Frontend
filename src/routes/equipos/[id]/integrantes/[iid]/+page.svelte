@@ -105,8 +105,9 @@
                         handleSelect={(result) => {
                             integrante.movimientos[index] = result.id;
                         }}
+                        required
                     />
-                    <button type="remove-btn" onclick={() => quitarMovimiento(index)} class="remove-btn">Quitar Movimiento</button>
+                    <button type="button" onclick={() => quitarMovimiento(index)} class="remove-btn">❌</button>
                     <label for="Movimiento-id-{index}">Id:</label>
                     <input
                         id="Movimeinto-id-{index}"
@@ -123,7 +124,7 @@
                 <div class="form-deshabilitado">No se pueden agregar más movimientos</div>
             {/if}
         </div>
-        <button class="form-crear">Actualizar</button>
+        <button class="form-crear" disabled={integrante.movimientos.some(m => !m)}>Actualizar</button>
     </form>
 {/if}
 
@@ -166,10 +167,15 @@
         background: #f44336;
         color: white;
         border: none;
-        padding: 5px 10px;
+        padding: 8px 12px;
         border-radius: 4px;
         cursor: pointer;
         margin: 5px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
     }
 
     .remove-btn:hover {
