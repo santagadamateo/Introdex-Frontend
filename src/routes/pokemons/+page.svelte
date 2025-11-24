@@ -11,17 +11,11 @@
   $: currentPage = data.page ?? 0;
   $: lastPage = data.lastPage ?? true;
   $: searchQuery = data.search || "";
-  $: selectedTipo = data.tipo || "";
-
-  $: filteredPokemons = pokemons.filter(p => {
-    if (!selectedTipo) return true;
-    return p.tipos?.some(t => t.id == selectedTipo);
-  });
 </script>
 
-<h1>Listado de Pokemons</h1>
+<h1>Listado Pokemon</h1>
 
-<div class="filtros">
+<div class="distribucion panel">
   <Search bind:query={searchQuery} placeholder="Buscar por nombre" />
   <DropdownFilter
     opciones={data.tipos ?? []}
@@ -30,19 +24,11 @@
   />
 </div>
 
-<Grid items={filteredPokemons} columns={4} let:item>
-  <CardPokemon pokemon={item} />
-</Grid>
-
+<div class="columna">
+  <div class="distribucion lista">
+    {#each pokemons as pokemon}
+    <CardPokemon pokemon={pokemon} />
+    {/each}
+  </div>
+</div>
 <Pagination {currentPage} {lastPage} />
-
-
-<style>
-  .filtros {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-    gap: 1rem;
-  }
-</style>

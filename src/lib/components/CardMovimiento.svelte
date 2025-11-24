@@ -40,7 +40,7 @@
 
 <style>
     .card {
-        width: 31%;
+        width: 370px;
     }
 
     .nombre {

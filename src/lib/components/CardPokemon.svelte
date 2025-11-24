@@ -1,5 +1,8 @@
 <script>
+  import { mayusPrimera, normalizar } from "$lib/components/utils.js";
+  import "../../routes/tipo_style.css"
   export let pokemon;
+  
 
   const tipoColores = {
     Normal: "#A8A77A",
@@ -35,15 +38,13 @@
     />
   {/if}
 
-  <h3>{pokemon?.nombre ?? "Nombre Desconocido"}</h3>
-  <small># {pokemon?.id ?? "-"}</small>
+  <h3>{mayusPrimera(pokemon?.nombre ?? 'Nombre Desconocido')}</h3>
+  <small># {pokemon?.id ?? '-'}</small>
 
   <div class="tipos">
     {#each pokemon?.tipos ?? [] as t}
       <span
-        class="tipo"
-        style="background-color:{tipoColores[t?.nombre] || '#777'}"
-      >
+        class="tipo tipo-{normalizar(t.nombre)}">
         {t?.nombre ?? "Desconocido"}
       </span>
     {/each}
@@ -63,14 +64,15 @@
   .card {
     display: block;
     text-decoration: none;
-    color: rgb(100, 97, 97);
-    background: white;
+    color: white;
+    background-color: #1a1a1a;
     border-radius: 12px;
     padding: 1rem;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
     cursor: pointer;
     transition: transform 0.2s ease;
     text-align: center;
+    width: 200px;
   }
   .card:hover {
     transform: translateY(-4px);

@@ -20,4 +20,8 @@
         padding: 1rem;
     }
 
+    img {
+    image-rendering: pixelated;
+}
+
 </style>
