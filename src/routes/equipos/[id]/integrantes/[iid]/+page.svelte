@@ -99,7 +99,7 @@
                 <fieldset>
                     <legend>Movimiento {index + 1}</legend>
                     <Typeahead
-                        endpoint="http://localhost:8000/api/movimientos/"
+                        endpoint="movimientos/"
                         searchProperty="nombre_parcial"
                         placeholder="Elegir movimiento..."
                         handleSelect={(result) => {
