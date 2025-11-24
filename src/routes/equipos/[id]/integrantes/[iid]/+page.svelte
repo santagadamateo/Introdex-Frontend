@@ -45,7 +45,7 @@
                 <label class="label-block">
                     Buscar movimiento:
                     <Typeahead
-                    endpoint="movimientos/"
+                    endpoint="http://localhost:8000/api/movimientos"
                     searchProperty="nombre_parcial"
                     placeholder="Ej: 'Lanza llamas'"
                     handleSelect={(m) => (movimientoSeleccionado = m)}
@@ -99,7 +99,7 @@
                 <fieldset>
                     <legend>Movimiento {index + 1}</legend>
                     <Typeahead
-                        endpoint="/movimientos/"
+                        endpoint="http://localhost:8000/api/movimientos/"
                         searchProperty="nombre_parcial"
                         placeholder="Elegir movimiento..."
                         handleSelect={(result) => {
