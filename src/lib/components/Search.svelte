@@ -28,6 +28,10 @@
     if (event.key === "Escape") limpiar();
     if (event.key === "Enter") buscar();
   }
+
+  function handleSelect(item) {
+    query=item.nombre
+  }
 </script>
 
 <div class="search-container">
@@ -36,7 +40,7 @@
   {placeholder}
   bind:query
   {searchProperty}
-  handleSelect={query=item.nombre}
+  handleSelect={handleSelect}
   />
 
   <button class="search_button" on:click={buscar}>Buscar</button>
