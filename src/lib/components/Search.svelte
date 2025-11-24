@@ -32,11 +32,11 @@
 
 <div class="search-container">
   <Typeahead
-  {endpoint}
-  {placeholder}
-  bind:query
-  {searchProperty}
-  handleSelect={query=item.nombre}
+    {endpoint}
+    {placeholder}
+    bind:query
+    {searchProperty}
+    handleSelect={(item) => (query = item.nombre)}
   />
 
   <button class="search_button" on:click={buscar}>Buscar</button>
@@ -50,6 +50,4 @@
     gap: 0.5rem;
     margin-bottom: 1rem;
   }
-
-
 </style>
