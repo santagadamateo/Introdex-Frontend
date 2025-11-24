@@ -105,6 +105,7 @@
                         handleSelect={(result) => {
                             integrante.movimientos[index] = result.id;
                         }}
+                        required
                     />
                     <button type="remove-btn" onclick={() => quitarMovimiento(index)} class="remove-btn">Quitar Movimiento</button>
                     <label for="Movimiento-id-{index}">Id:</label>
@@ -123,7 +124,7 @@
                 <div class="form-deshabilitado">No se pueden agregar más movimientos</div>
             {/if}
         </div>
-        <button class="form-crear">Actualizar</button>
+        <button class="form-crear" disabled={integrante.movimientos.some(m => !m)}>Actualizar</button>
     </form>
 {/if}
 
