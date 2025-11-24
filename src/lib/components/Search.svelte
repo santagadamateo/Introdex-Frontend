@@ -4,9 +4,10 @@
   import { page } from "$app/stores";
   import Typeahead from "./Typeahead.svelte";
 
+  export let endpoint;
   export let query = "";
   export let placeholder = "Buscar...";
-  export let searchProperty = "nombre";
+  export let searchProperty = "nombre_parcial";
 
   function buscar() {
     const url = new URL($page.url);
@@ -30,16 +31,12 @@
 </script>
 
 <div class="search-container">
-  <input
-    type="text"
-    bind:value={query}
-    {placeholder}
-    autocomplete="off"
-    on:keydown={handleKeydown}
-  />
-  <Typeahead 
-  endpoint="pokemon/"
+  <Typeahead
+  {endpoint}
   {placeholder}
+  bind:query
+  {searchProperty}
+  handleSelect={query=item.nombre}
   />
 
   <button type="button" on:click={buscar}>Buscar</button>
@@ -53,14 +50,7 @@
     gap: 0.5rem;
     margin-bottom: 1rem;
   }
-  input {
-    flex: 1;
-    max-width: 200px;
-    padding: 8px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    font-size: 16px;
-  }
+
   button {
     background-color: rgba(51, 51, 51, 0.05);
     border: 1px solid #ccc;

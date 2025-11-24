@@ -3,14 +3,13 @@
   import { onDestroy } from "svelte";
 
   export let endpoint = "";
-  export let searchProperty = "nombre";
+  export let searchProperty = "nombre_parcial";
   export let placeholder = "Buscar...";
   export let row = (item) => item.nombre;
-  export let handleSelect = (item) => {};
   export let minQueryLength = 2;
   export let debounceTime = 300;
+  export let query = "";
 
-  let query = "";
   let results = [];
   let showDropdown = false;
   let timeout;
@@ -45,9 +44,8 @@
   }
 
   function selectResult(result) {
-    query = "";
+    query = result.nombre;
     showDropdown = false;
-    handleSelect(result);
   }
 
   function handleBlur() {
@@ -75,7 +73,7 @@
           class="dropdown-item"
           role="button"
           tabindex="0"
-          on:mousedown={() => selectResult(result)}
+          on:mousedown|preventDefault={() => selectResult(result)}
         >
           {@html row(result)}
         </div>
@@ -85,10 +83,20 @@
 </div>
 
 <style>
+  input {
+    flex: 1;
+    max-width: 250px;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+  }
+
   .typeahead-container {
     position: relative;
     width: 300px;
   }
+
   .typeahead-input {
     width: 100%;
     padding: 8px;
@@ -96,6 +104,7 @@
     border-radius: 4px;
     font-size: 16px;
   }
+
   .dropdown {
     position: absolute;
     width: 100%;
@@ -104,15 +113,18 @@
     border: 1px solid #ccc;
     border-top: none;
     border-radius: 0 0 4px 4px;
-    background: white;
+    background: #1a1a1a;
     z-index: 1000;
     box-shadow: 0 4px 8px rgba(0,0,0,0.1);
   }
+
   .dropdown-item {
     padding: 8px;
     cursor: pointer;
   }
+
   .dropdown-item:hover {
     background: #f5f5f5;
+    color: #1a1a1a;
   }
 </style>

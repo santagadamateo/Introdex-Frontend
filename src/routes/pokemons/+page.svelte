@@ -1,4 +1,5 @@
 <script>
+  import FiltroSlider from "$lib/components/FiltroSlider.svelte";
   import Grid from "$lib/components/Grid.svelte";
   import CardPokemon from "$lib/components/CardPokemon.svelte";
   import Search from "$lib/components/Search.svelte";
@@ -11,12 +12,25 @@
   $: currentPage = data.page ?? 0;
   $: lastPage = data.lastPage ?? true;
   $: searchQuery = data.search || "";
+
+  let min_stat_base = 0;
 </script>
 
 <h1>Listado Pokemon</h1>
 
 <div class="distribucion panel">
-  <Search bind:query={searchQuery} placeholder="Buscar por nombre" />
+  <div>
+    <p>Stats base mínimo: {min_stat_base}</p>
+    <FiltroSlider
+    targetParam="base_stat"
+    bind:min_stat_base
+    />
+  </div>
+
+  <Search bind:query={searchQuery} 
+  placeholder="Buscar Pokemon por nombre" 
+  endpoint="pokemon/"/>
+
   <DropdownFilter
     opciones={data.tipos ?? []}
     defaultText="Todos los tipos"
