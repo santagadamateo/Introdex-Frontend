@@ -27,7 +27,12 @@
       valor: value
     }
   ));
-
+  
+  //Workaround
+  $: urlID = $page.params.id;
+  $: if (urlID !== String(data.pokemon.id)) {
+    location.reload();
+  }
 </script>
 
 <!-- Botón Volver -->
