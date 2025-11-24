@@ -16,12 +16,12 @@ export async function load({ params }) {
 }
 
 export const actions = {
-    create: async ({ request, params }) => {
+    update: async ({ request, params }) => {
         const data = await request.formData();
 
 
         const movimientos = JSON.parse(data.get('movimientos') || '[]');
-        const apodo = data.get("nuevo_apodo")
+        const apodo = data.get("apodo") || "";
         const payload = { apodo, movimientos };
         let url = new URL(`http://localhost:8000/api/equipo/${params.id}/integrantes/${params.iid}`)
         const response = await fetch(url, {
@@ -32,6 +32,7 @@ export const actions = {
         if (!response.ok) {
             error(`Response status: ${response.status}`);
         }
+        return { success: true };
     },
     agregarMovimiento: async ({ request,params }) => {
         const data = await request.formData();
@@ -41,13 +42,12 @@ export const actions = {
         const response = await fetch(url, {
             method :'POST',
             headers: { 'Content-Type': 'application/json' },
-            body : JSON.stringify({id: data.get("movimiento_id")})
+            body : JSON.stringify({id: parseInt(data.get("movimiento_id"))})
         });
         if (!response.ok) {
             error(`Response status: ${response.status}`);
         }
+        return { success: true };
     }
-
-
 }
 
