@@ -21,7 +21,9 @@
 <div class="distribucion panel">
     <div>
         <div class="panelNombre">Buscar por nombre</div>
-        <Search/>
+        <Search 
+        placeholder="Buscar Movimiento por nombre" 
+        endpoint="movimientos/"/>
     </div>
 
     <div>
