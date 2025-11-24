@@ -4,10 +4,11 @@
     import "../equipos.css";
     import Typeahead from "../../../lib/components/Typeahead.svelte";
     import CardEquipo from "$lib/components/CardEquipo.svelte";
+
     let { data } = $props();
     let editar = $state(false);
-
     let exito = $state(false);
+
     function mostrarBannerIntegranteCreado() {
         exito = true;
         setTimeout(() => {
@@ -22,14 +23,23 @@
         pokemon_id = p.id;
         pokemon_seleccionado = p;
     }
+
+    let equipoCompleto = $derived(data.equipo.integrantes?.length >= 6);
 </script>
 
 {#if exito}
     <div class="banner-exito">✅ Integrante creado con éxito</div>
 {/if}
-<button class="editar-btn" onclick={(editar = !editar)}> ✏️</button>
+
+<button class="editar-btn" onclick={() => editar = !editar}> ✏️</button>
 
 <h1>{data.equipo.nombre}</h1>
+
+{#if equipoCompleto}
+    <div class="limite-alerta">
+        ⚠️ Este equipo ya tiene 6 integrantes (límite máximo)
+    </div>
+{/if}
 
 <div class="grid">
     {#each data.equipo.integrantes as i}
@@ -45,49 +55,72 @@
         </div>
     {/each}
 </div>
-<div class="grid">
-    <form
-        method="POST"
-        action="?/create"
-        use:enhance={() => {
-            mostrarBannerIntegranteCreado();
-        }}
-        class="form-crear"
-    >
-        <label>
-            Apodo:
-            <input name="apodo" autocomplete="off" />
-        </label>
 
-        <input type="hidden" name="pokemon_id" bind:value={pokemon_id} />
+<div class="seccion-agregar">
+    {#if equipoCompleto}
+        <div class="form-deshabilitado">
+            <p class="max-integrantes-msg">No se pueden agregar más integrantes - Equipo completo</p>
+            {#if pokemon_seleccionado}
+                <div class="preview-pokemon">
+                    Pokémon en selección: <strong>{pokemon_seleccionado.nombre}</strong>
+                    (#{pokemon_seleccionado.id})
+                    <br>
+                    <small>Elimina un integrante para poder agregar este Pokémon</small>
+                </div>
+            {/if}
+        </div>
+    {:else}
+        {#if pokemon_seleccionado}
+            <div class="preview-pokemon activo">
+                ✅ Pokémon seleccionado: <strong>{pokemon_seleccionado.nombre}</strong>
+                (#{pokemon_seleccionado.id})
+            </div>
+        {/if}
 
-        <input type="hidden" name="id_equipo" value={data.equipo.id} />
-        <button class="form-crear">Crear Integrante</button>
-    </form>
-    {#if editar}
-        <form action="?/editar" method="POST" class="form-crear">
+        <form
+            method="POST"
+            action="?/create"
+            use:enhance={() => {
+                mostrarBannerIntegranteCreado();
+            }}
+            class="form-crear"
+        >
             <label>
-                Nuevo Nombre:
-                <input name="nuevo_nombre" autocomplete="off" />
+                Apodo (opcional):
+                <input name="apodo" autocomplete="off" placeholder="Dejar vacío para usar nombre original" />
             </label>
-            <button class="form-crear">Actualizar</button>
+
+            <input type="hidden" name="pokemon_id" bind:value={pokemon_id} />
+            <input type="hidden" name="id_equipo" value={data.equipo.id} />
+            
+            <button class="form-crear" disabled={!pokemon_seleccionado}>
+                {pokemon_seleccionado ? 
+                    `Agregar ${pokemon_seleccionado.nombre} al equipo` : 
+                    'Selecciona un Pokémon primero'}
+            </button>
         </form>
+
+        <Typeahead
+            endpoint="http://localhost:8000/api/pokemon/"
+            searchProperty="nombre_parcial"
+            placeholder="Buscar Pokémon para agregar..."
+            row={(p) => `(${p.id}) ${p.nombre}`}
+            handleSelect={seleccionarPokemon}
+        />
     {/if}
 </div>
-{#if pokemon_seleccionado}
-    <div class="preview-pokemon">
-        Pokemon Seleccionado: <strong>{pokemon_seleccionado.nombre}</strong>
-        (#{pokemon_seleccionado.id})
-    </div>
-{/if}
 
-<Typeahead
-    endpoint="http://localhost:8000/api/pokemon/"
-    searchProperty="nombre_parcial"
-    placeholder="Buscar Pokémon..."
-    row={(p) => `(${p.id}) ${p.nombre}`}
-    handleSelect={seleccionarPokemon}
-/>
+{#if editar}
+<div class="seccion-editar">
+    <form action="?/editar" method="POST" class="form-crear">
+        <label>
+            Nuevo nombre del equipo:
+            <input name="nuevo_nombre" autocomplete="off" value={data.equipo.nombre} />
+        </label>
+        <button class="form-crear">Actualizar nombre</button>
+    </form>
+</div>
+{/if}
 
 <style>
     .preview-pokemon {
@@ -98,5 +131,68 @@
         color: #ddd;
         border-radius: 4px;
         font-size: 0.9rem;
+    }
+
+    .preview-pokemon.activo {
+        background: #1a331a;
+        border-left-color: #81c784;
+    }
+
+    .limite-alerta {
+        background: #ff9800;
+        color: white;
+        padding: 10px;
+        border-radius: 4px;
+        margin-bottom: 15px;
+        text-align: center;
+        font-weight: bold;
+    }
+
+    .form-deshabilitado {
+        background: #4e4d4d;
+        padding: 15px;
+        border-radius: 4px;
+        text-align: center;
+        color: #666;
+        border: 1px solid #ddd;
+    }
+
+    .max-integrantes-msg {
+        color: white;
+    }
+
+    .form-deshabilitado .preview-pokemon {
+        background: #333;
+        border-left-color: #ff9800;
+        margin-top: 10px;
+    }
+
+    button:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+    .banner-exito {
+        background: #4caf50;
+        color: white;
+        padding: 10px;
+        border-radius: 4px;
+        margin-bottom: 15px;
+        text-align: center;
+    }
+
+    .seccion-agregar {
+        margin: 20px 0;
+        padding: 20px;
+        background: rgb(44, 43, 43);
+        border-radius: 8px;
+    }
+
+    .seccion-editar {
+        margin: 20px 0;
+        padding: 20px;
+        background: #fff3cd;
+        border-radius: 8px;
+        border: 1px solid #ffeaa7;
     }
 </style>

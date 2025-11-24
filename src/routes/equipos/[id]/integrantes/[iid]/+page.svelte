@@ -24,7 +24,11 @@
 
     // Estado para agregar movimiento nuevo
     let movimientoSeleccionado = $state(null);
-</script>
+
+    // Verificar limites
+    let movimientosCompletos = $derived(data.integrante.movimientos?.length >= 4);
+    let movimientosEditCompletos = $derived(integrante.movimientos.length >= 4);
+    </script>
 
 
 <div class="layout">
@@ -34,49 +38,52 @@
     
     <div class="right">
         <h2>Agregar Movimiento</h2>
-        
-        <form action="?/agregarMovimiento" method="POST" class="add-move-form">
-            <label class="label-block">
-                Buscar movimiento:
-                <Typeahead
-                endpoint="http://localhost:8000/api/movimientos"
-                searchProperty="nombre_parcial"
-                placeholder="Ej: 'Lanza llamas'"
-                handleSelect={(m) => (movimientoSeleccionado = m)}
-                />
-            </label>
-            
-            {#if movimientoSeleccionado}
-            <div class="preview">
-                <strong>Movimiento seleccionado:</strong>
-                <div class="preview-name">
-                        {movimientoSeleccionado.nombre}
-                    </div>
-                </div>
-            {/if}
-            
-            <input
-            type="hidden"
-            name="movimiento_id"
-            value={movimientoSeleccionado ? movimientoSeleccionado.id : ""}
-            />
+        {#if movimientosCompletos}
+            <div class="limite-alerta">⚠ Este Pokémon ya tiene 4 movimientos (límite máximo)</div>
+        {:else}
+            <form action="?/agregarMovimiento" method="POST" class="add-move-form">
+                <label class="label-block">
+                    Buscar movimiento:
+                    <Typeahead
+                    endpoint="http://localhost:8000/api/movimientos"
+                    searchProperty="nombre_parcial"
+                    placeholder="Ej: 'Lanza llamas'"
+                    handleSelect={(m) => (movimientoSeleccionado = m)}
+                    />
+                </label>
                 
-            <button
-            type="submit"
-            class="editar-btn"
-            disabled={!movimientoSeleccionado}
-            >
-            Agregar
-        </button>
-    </form>
-</div>
+                {#if movimientoSeleccionado}
+                    <div class="preview">
+                        <strong>Movimiento seleccionado:</strong>
+                        <div class="preview-name">
+                                {movimientoSeleccionado.nombre}
+                            </div>
+                        </div>
+                {/if}
+                
+                <input
+                type="hidden"
+                name="movimiento_id"
+                value={movimientoSeleccionado ? movimientoSeleccionado.id : ""}
+                />
+                    
+                <button
+                type="submit"
+                class="editar-btn"
+                disabled={!movimientoSeleccionado}
+                >
+                Agregar
+                </button>
+            </form>
+        {/if}
+    </div>
 </div>
 
-<button class="editar-btn" onclick={(editar = !editar)}> ✏️</button>
+<button class="editar-btn" onclick={(editar = !editar)}> ✏</button>
 {#if editar}
-<form action="?/create" method="POST" class="form-crear">
+<form action="?/update" method="POST" class="form-crear">
     <label>
-        Nuevo apodo: <input name="nuevo_apodo" autocomplete="off" />
+        Nuevo apodo: <input name="apodo" autocomplete="off" />
     </label>
     <input
     type="hidden"
@@ -85,9 +92,12 @@
         />
         <div>
             <h3>Movimientos:</h3>
+            {#if movimientosEditCompletos}
+                <div class="limite-alerta">⚠ Límite de 4 movimientos alcanzado</div>
+            {/if}
             {#each integrante.movimientos as movimiento, index}
                 <fieldset>
-                    <legend>Monimiento {index + 1}</legend>
+                    <legend>Movimiento {index + 1}</legend>
                     <Typeahead
                         endpoint="http://localhost:8000/api/movimientos/"
                         searchProperty="nombre_parcial"
@@ -96,12 +106,8 @@
                             integrante.movimientos[index] = result.id;
                         }}
                     />
-                    <button
-                        type="remove-btn"
-                        onclick={() => quitarMovimiento(index)}
-                    >
-                        Quitar Movimiento
-                    </button> <label for="Movimiento-id-{index}">Id:</label>
+                    <button type="remove-btn" onclick={() => quitarMovimiento(index)} class="remove-btn">Quitar Movimiento</button>
+                    <label for="Movimiento-id-{index}">Id:</label>
                     <input
                         id="Movimeinto-id-{index}"
                         type="number"
@@ -111,11 +117,80 @@
                     />
                 </fieldset>
             {/each}
+            {#if !movimientosEditCompletos}
+                <button type="button" onclick={agregarMovimiento} class="add-btn">Agregar Movimiento</button>
+            {:else}
+                <div class="form-deshabilitado">No se pueden agregar más movimientos</div>
+            {/if}
         </div>
-        <button type="button" onclick={agregarMovimiento}>
-            Agregar Movimiento
-        </button> <button class="form-crear">Actualizar</button>
+        <button class="form-crear">Actualizar</button>
     </form>
 {/if}
+
 <style>
+    .limite-alerta {
+        background: #ff9800;
+        color: white;
+        padding: 10px;
+        border-radius: 4px;
+        margin-bottom: 15px;
+        text-align: center;
+        font-weight: bold;
+    }
+
+    .form-deshabilitado {
+        background: #f5f5f5;
+        padding: 10px;
+        border-radius: 4px;
+        text-align: center;
+        color: #666;
+        border: 1px solid #ddd;
+        margin: 10px 0;
+    }
+
+    .add-btn {
+        background: #4caf50;
+        color: white;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 4px;
+        cursor: pointer;
+        margin: 10px 0;
+    }
+
+    .add-btn:hover {
+        background: #45a049;
+    }
+
+    .remove-btn {
+        background: #f44336;
+        color: white;
+        border: none;
+        padding: 5px 10px;
+        border-radius: 4px;
+        cursor: pointer;
+        margin: 5px;
+    }
+
+    .remove-btn:hover {
+        background: #da190b;
+    }
+
+    button:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+    .preview {
+        background: #e8f5e8;
+        padding: 10px;
+        border-radius: 4px;
+        margin: 10px 0;
+        border-left: 4px solid #4caf50;
+    }
+
+    .preview-name {
+        font-weight: bold;
+        color: #2e7d32;
+    }
 </style>
