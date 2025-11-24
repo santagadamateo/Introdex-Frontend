@@ -97,7 +97,7 @@
       <div class="baseStats">
           
         <div class="bar stat">
-          <div class="relleno" style="width: {estadistica.valor * 100 / 255}%;"></div>
+          <div class="relleno" style="width: {Math.min(estadistica.valor, 200) * 100 / 200}%;"></div>
         </div>
         <div class="valor stat">{estadistica.valor}</div>
       </div>
@@ -128,7 +128,6 @@
     />
   </div>
 </div>
-
 {:else}
   <p>Cargando información del Pokémon...</p>
 {/if}

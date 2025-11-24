@@ -6,6 +6,7 @@ export async function load( { url } ) {
     const tipo = parseInt(url.searchParams.get('tipo'));
     const nombre = url.searchParams.get('nombre');
 
+
     const pageSize = 20;
     const offset = page * pageSize;
 
