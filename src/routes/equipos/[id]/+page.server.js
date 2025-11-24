@@ -24,6 +24,7 @@ export const actions = {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ pokemon_id: data.get("pokemon_id"), apodo: data.get("apodo") })
         });
+
         if (!response.ok) {
             error(`Response status: ${response.status}`);
         }

@@ -24,6 +24,7 @@ export const actions = {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ nombre: data.get("nombre") })
         });
+
         if (!response.ok) {
             error(`Response status: ${response.status}`);
         }
