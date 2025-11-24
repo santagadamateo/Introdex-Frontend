@@ -164,14 +164,6 @@
   margin: 5px 0px;
 }
 
-.columna {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  align-self: center;
-  justify-self: center;
-}
-
 .evoluciones {
   display: flex;
   justify-self: right;
