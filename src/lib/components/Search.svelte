@@ -39,8 +39,8 @@
   handleSelect={query=item.nombre}
   />
 
-  <button type="button" on:click={buscar}>Buscar</button>
-  <button type="button" on:click={limpiar}>Limpiar</button>
+  <button class="search_button" on:click={buscar}>Buscar</button>
+  <button class="search_button" on:click={limpiar}>Limpiar</button>
 </div>
 
 <style>
@@ -51,19 +51,5 @@
     margin-bottom: 1rem;
   }
 
-  button {
-    background-color: rgba(51, 51, 51, 0.05);
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    color: #ffffff;
-    cursor: pointer;
-    font-size: 14px;
-    font-weight: 500;
-    padding: 10px 12px;
-    transition: background 0.2s;
-  }
-  button:hover {
-    background-color: #f5f5f5;
-    color: #1a1a1a;
-  }
+
 </style>

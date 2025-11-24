@@ -19,23 +19,29 @@
 <h1>Listado Pokemon</h1>
 
 <div class="distribucion panel">
-  <div>
-    <p>Stats base mínimo: {min_stat_base}</p>
+  <div class="panelNombre">
+    <div class="panelNombre">Stats base mínimo: {min_stat_base}</div>
     <FiltroSlider
     targetParam="base_stat"
     bind:min_stat_base
     />
   </div>
 
-  <Search bind:query={searchQuery} 
-  placeholder="Buscar Pokemon por nombre" 
-  endpoint="pokemon/"/>
+  <div class="panelNombre">
+    <div class="panelNombre">Buscar por Nombre</div>
+    <Search bind:query={searchQuery} 
+    placeholder="Buscar Pokemon por nombre" 
+    endpoint="pokemon/"/>
+  </div>
 
-  <DropdownFilter
-    opciones={data.tipos ?? []}
-    defaultText="Todos los tipos"
-    targetParam="tipo"
-  />
+  <div class="panelNombre">
+    <div class="panelNombre">Filtrar por tipo</div>
+    <DropdownFilter
+      opciones={data.tipos ?? []}
+      defaultText="Todos los tipos"
+      targetParam="tipo"
+    />
+  </div>
 </div>
 
 <div class="columna">

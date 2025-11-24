@@ -128,7 +128,6 @@
     />
   </div>
 </div>
-
 {:else}
   <p>Cargando información del Pokémon...</p>
 {/if}
