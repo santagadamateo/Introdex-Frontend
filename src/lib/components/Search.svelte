@@ -1,13 +1,9 @@
 <script>
-  import { PUBLIC_API_URL } from "$env/static/public";
   import { goto } from "$app/navigation";
   import { page } from "$app/stores";
-  import Typeahead from "./Typeahead.svelte";
 
-  export let endpoint;
   export let query = "";
   export let placeholder = "Buscar...";
-  export let searchProperty = "nombre_parcial";
 
   function buscar() {
     const url = new URL($page.url);
@@ -31,16 +27,15 @@
 </script>
 
 <div class="search-container">
-  <Typeahead
-  {endpoint}
-  {placeholder}
-  bind:query
-  {searchProperty}
-  handleSelect={query=item.nombre}
+  <input
+    type="text"
+    bind:value={query}
+    {placeholder}
+    autocomplete="off"
+    on:keydown={handleKeydown}
   />
-
-  <button class="search_button" on:click={buscar}>Buscar</button>
-  <button class="search_button" on:click={limpiar}>Limpiar</button>
+  <button type="button" on:click={buscar}>Buscar</button>
+  <button type="button" on:click={limpiar}>Limpiar</button>
 </div>
 
 <style>
@@ -50,6 +45,27 @@
     gap: 0.5rem;
     margin-bottom: 1rem;
   }
-
-
+  input {
+    flex: 1;
+    max-width: 200px;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+  }
+  button {
+    background-color: rgba(51, 51, 51, 0.05);
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    color: #ffffff;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 10px 12px;
+    transition: background 0.2s;
+  }
+  button:hover {
+    background-color: #f5f5f5;
+    color: #1a1a1a;
+  }
 </style>
