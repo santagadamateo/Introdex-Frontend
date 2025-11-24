@@ -107,7 +107,7 @@
                         }}
                         required
                     />
-                    <button type="remove-btn" onclick={() => quitarMovimiento(index)} class="remove-btn">Quitar Movimiento</button>
+                    <button type="remove-btn" onclick={() => quitarMovimiento(index)} class="remove-btn">❌</button>
                     <label for="Movimiento-id-{index}">Id:</label>
                     <input
                         id="Movimeinto-id-{index}"
