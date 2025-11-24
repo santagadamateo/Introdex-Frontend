@@ -82,7 +82,7 @@
 {/if}
 
 <Typeahead
-    endpoint="http://localhost:8000/api/pokemon/"
+    endpoint="pokemon/"
     searchProperty="nombre_parcial"
     placeholder="Buscar Pokémon..."
     row={(p) => `(${p.id}) ${p.nombre}`}

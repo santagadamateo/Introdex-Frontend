@@ -9,6 +9,7 @@
   export let minQueryLength = 2;
   export let debounceTime = 300;
   export let query = "";
+  export let handleSelect = (item) => {};
 
   let results = [];
   let showDropdown = false;
@@ -46,6 +47,7 @@
   function selectResult(result) {
     query = result.nombre;
     showDropdown = false;
+    handleSelect(result);
   }
 
   function handleBlur() {
