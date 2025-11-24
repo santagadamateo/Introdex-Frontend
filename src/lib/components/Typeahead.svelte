@@ -1,16 +1,16 @@
 <script>
-  import { PUBLIC_API_URL } from "$env/static/public";
   import { onDestroy } from "svelte";
 
+  export let data = [];
   export let endpoint = "";
-  export let searchProperty = "nombre_parcial";
+  export let searchProperty = "nombre";
   export let placeholder = "Buscar...";
   export let row = (item) => item.nombre;
+  export let handleSelect = (item) => {};
   export let minQueryLength = 2;
   export let debounceTime = 300;
-  export let query = "";
-  export let handleSelect = (item) => {};
 
+  let query = "";
   let results = [];
   let showDropdown = false;
   let timeout;
@@ -28,7 +28,7 @@
   async function fetchResults() {
     if (!endpoint) return;
 
-    const url = new URL(`${PUBLIC_API_URL}/${endpoint}`);
+    const url = new URL(endpoint, window.location.origin);
     url.searchParams.set(searchProperty, query);
 
     const response = await fetch(url.toString(), {
@@ -45,7 +45,7 @@
   }
 
   function selectResult(result) {
-    query = result.nombre;
+    query = "";
     showDropdown = false;
     handleSelect(result);
   }
@@ -75,7 +75,7 @@
           class="dropdown-item"
           role="button"
           tabindex="0"
-          on:mousedown|preventDefault={() => selectResult(result)}
+          on:mousedown={() => selectResult(result)}
         >
           {@html row(result)}
         </div>
@@ -85,20 +85,10 @@
 </div>
 
 <style>
-  input {
-    flex: 1;
-    max-width: 250px;
-    padding: 8px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    font-size: 16px;
-  }
-
   .typeahead-container {
     position: relative;
     width: 300px;
   }
-
   .typeahead-input {
     width: 100%;
     padding: 8px;
@@ -106,7 +96,6 @@
     border-radius: 4px;
     font-size: 16px;
   }
-
   .dropdown {
     position: absolute;
     width: 100%;
@@ -115,18 +104,15 @@
     border: 1px solid #ccc;
     border-top: none;
     border-radius: 0 0 4px 4px;
-    background: #1a1a1a;
+    background: white;
     z-index: 1000;
     box-shadow: 0 4px 8px rgba(0,0,0,0.1);
   }
-
   .dropdown-item {
     padding: 8px;
     cursor: pointer;
   }
-
   .dropdown-item:hover {
     background: #f5f5f5;
-    color: #1a1a1a;
   }
 </style>

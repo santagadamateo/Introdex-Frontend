@@ -1,13 +1,9 @@
 <script>
-  import { PUBLIC_API_URL } from "$env/static/public";
   import { goto } from "$app/navigation";
   import { page } from "$app/stores";
-  import Typeahead from "./Typeahead.svelte";
 
-  export let endpoint;
   export let query = "";
   export let placeholder = "Buscar...";
-  export let searchProperty = "nombre_parcial";
 
   function buscar() {
     const url = new URL($page.url);
@@ -38,9 +34,8 @@
     {searchProperty}
     handleSelect={(item) => (query = item.nombre)}
   />
-
-  <button class="search_button" on:click={buscar}>Buscar</button>
-  <button class="search_button" on:click={limpiar}>Limpiar</button>
+  <button type="button" on:click={buscar}>Buscar</button>
+  <button type="button" on:click={limpiar}>Limpiar</button>
 </div>
 
 <style>
