@@ -11,7 +11,6 @@
     `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`;
   
   let pokemon = data.pokemon;
-  console.log(pokemon.evoluciones)
   
   const labels = {
     ataque: "Ataque",
@@ -29,7 +28,6 @@
     }
   ));
 
-  console.log(Object.keys(pokemon))
 </script>
 
 <!-- Botón Volver -->
