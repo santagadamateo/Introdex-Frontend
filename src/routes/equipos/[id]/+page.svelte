@@ -101,7 +101,7 @@
         </form>
 
         <Typeahead
-            endpoint="pokemon/"
+            endpoint="http://localhost:8000/api/pokemon/"
             searchProperty="nombre_parcial"
             placeholder="Buscar Pokémon para agregar..."
             row={(p) => `(${p.id}) ${p.nombre}`}
