@@ -1,5 +1,7 @@
 <script>
+  import { mayusPrimera } from "$lib/components/utils.js";
   export let pokemon;
+  
 
   const tipoColores = {
     Normal: "#A8A77A",
@@ -31,7 +33,7 @@
     <img src={getOfficialArtwork(pokemon.id)} alt={pokemon?.nombre ?? 'Pokemon'} class="imagen" />
   {/if}
 
-  <h3>{pokemon?.nombre ?? 'Nombre Desconocido'}</h3>
+  <h3>{mayusPrimera(pokemon?.nombre ?? 'Nombre Desconocido')}</h3>
   <small># {pokemon?.id ?? '-'}</small>
 
   <div class="tipos">

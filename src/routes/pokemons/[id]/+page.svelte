@@ -1,43 +1,11 @@
 <script>
   import { onMount } from "svelte";
-  import CardPokemonDetalle from "$lib/components/CardPokemonDetalle.svelte";
   import { page } from "$app/stores";
   import { mayusPrimera, normalizar } from "$lib/components/utils.js";
   import "../../tipo_style.css"
   import MovimientosMetodo from "$lib/components/MovimientosMetodo.svelte";
   import CardPokemon from "$lib/components/CardPokemon.svelte";
   export let data;
-
-  /* Hay un problema con la recursion y es que el PokemonBasicPublic del
-  endpoint no tiene las preevoluciones ni evoluciones cargadas
-  
-  Por ahora queda sin implementar
-
-  function getRoot(pokemon) {
-    if (!pokemon.preevolucion) {
-      return pokemon
-    }
-
-    return getRoot(pokemon.preevolucion)
-  }
-
-  function buildEvolutionLine(pokemon) {
-    let root = getRoot(pokemon)
-
-    let linea = []
-    _buildEvolutionLine(root, 0, linea)
-    return linea
-  }
-
-  function _buildEvolutionLine(actual, i, linea) {
-    linea[i] = linea[i] || []
-    linea[i].push(actual)
-
-    console.log(actual)
-    for (let evolucion of actual.evoluciones) {
-      _buildEvolutionLine(evolucion, i + 1, linea)
-    }
-  }*/
 
   const getOfficialArtwork = (id) =>
     `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`;
@@ -141,26 +109,40 @@
 </div>
 
 <div class="distribucion panel">
-  <MovimientosMetodo
-  titulo="Movimientos por nivel"
-  lista={pokemon.movimientos_nivel}
-  />
+  <div class="distribucion metodo">
+    <MovimientosMetodo
+    titulo="Movimientos por nivel"
+    lista={pokemon.movimientos_nivel}
+    />
+  </div>
 
-  <MovimientosMetodo
-  titulo="Movimientos máquina"
-  lista={pokemon.movimientos_maquina}
-  />
+  <div class="distribucion metodo">
+    <MovimientosMetodo
+    titulo="Movimientos máquina"
+    lista={pokemon.movimientos_maquina}
+    />
+  </div>
 
-  <MovimientosMetodo
-  titulo="Movimientos huevo"
-  lista={pokemon.movimientos_huevo}
-  />
+  <div class="distribucion metodo">
+    <MovimientosMetodo
+    titulo="Movimientos huevo"
+    lista={pokemon.movimientos_huevo}
+    />
+  </div>
 </div>
+
 {:else}
   <p>Cargando información del Pokémon...</p>
 {/if}
 
 <style>
+.metodo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-self: center;
+}
+
 .baseStats {
   display: flex;
   flex-direction: row;
