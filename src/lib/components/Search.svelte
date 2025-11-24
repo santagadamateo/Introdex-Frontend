@@ -1,9 +1,12 @@
 <script>
+  import { PUBLIC_API_URL } from "$env/static/public";
   import { goto } from "$app/navigation";
   import { page } from "$app/stores";
+  import Typeahead from "./Typeahead.svelte";
 
   export let query = "";
   export let placeholder = "Buscar...";
+  export let searchProperty = "nombre";
 
   function buscar() {
     const url = new URL($page.url);
@@ -34,6 +37,11 @@
     autocomplete="off"
     on:keydown={handleKeydown}
   />
+  <Typeahead 
+  endpoint="pokemon/"
+  {placeholder}
+  />
+
   <button type="button" on:click={buscar}>Buscar</button>
   <button type="button" on:click={limpiar}>Limpiar</button>
 </div>

@@ -1,7 +1,7 @@
 <script>
+  import { PUBLIC_API_URL } from "$env/static/public";
   import { onDestroy } from "svelte";
 
-  export let data = [];
   export let endpoint = "";
   export let searchProperty = "nombre";
   export let placeholder = "Buscar...";
@@ -28,7 +28,7 @@
   async function fetchResults() {
     if (!endpoint) return;
 
-    const url = new URL(endpoint, window.location.origin);
+    const url = new URL(`${PUBLIC_API_URL}/${endpoint}`);
     url.searchParams.set(searchProperty, query);
 
     const response = await fetch(url.toString(), {
