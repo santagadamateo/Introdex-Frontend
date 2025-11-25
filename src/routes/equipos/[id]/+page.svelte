@@ -3,18 +3,33 @@
     import CardIntegrante from "$lib/components/CardIntegrante.svelte";
     import "../equipos.css";
     import Typeahead from "../../../lib/components/Typeahead.svelte";
-    import CardEquipo from "$lib/components/CardEquipo.svelte";
 
-    let { data } = $props();
+    let { data, form } = $props();
     let editar = $state(false);
-    let exito = $state(false);
+    let mensajeExito = $state("");
+    let mensajeError = $state("");
 
-    function mostrarBannerIntegranteCreado() {
-        exito = true;
-        setTimeout(() => {
-            exito = false;
-        }, 3000);
-    }
+    $effect(() => {
+        if (form) {
+            if (form.success) {
+                if (form.action === 'editar') {
+                    mensajeExito = '✅ Nombre del equipo actualizado con éxito';
+                    editar = false;
+                } else if (form.action === 'create') {
+                    mensajeExito = '✅ Integrante agregado con éxito';
+                } else if (form.action === 'eliminar') {
+                    mensajeExito = '✅ Integrante eliminado con éxito';
+                }
+                
+                mensajeError = "";
+                setTimeout(() => mensajeExito = "", 3000);
+            } else if (form.error) {
+                mensajeError = form.error;
+                mensajeExito = "";
+                setTimeout(() => mensajeError = "", 5000);
+            }
+        }
+    });
 
     let pokemon_id = $state(0);
     let pokemon_seleccionado = $state(null);
@@ -27,8 +42,12 @@
     let equipoCompleto = $derived(data.equipo.integrantes?.length >= 6);
 </script>
 
-{#if exito}
-    <div class="banner-exito">✅ Integrante creado con éxito</div>
+{#if mensajeExito}
+    <div class="banner-exito">{mensajeExito}</div>
+{/if}
+
+{#if mensajeError}
+    <div class="banner-error">❌ {mensajeError}</div>
 {/if}
 
 <button class="editar-btn" onclick={() => editar = !editar}> ✏️</button>
@@ -47,7 +66,7 @@
             <a href="/equipos/{data.equipo.id}/integrantes/{i.id}">
                 <CardIntegrante integrante={i} />
             </a>
-            <form method="POST" action="?/eliminar" class="remove-form">
+            <form method="POST" action="?/eliminar" use:enhance class="remove-form">
                 <input type="hidden" name="id_integrante" value={i.id} />
                 <input type="hidden" name="id_equipo" value={data.equipo.id} />
                 <button class="remove-btn">X</button>
@@ -80,9 +99,7 @@
         <form
             method="POST"
             action="?/create"
-            use:enhance={() => {
-                mostrarBannerIntegranteCreado();
-            }}
+            use:enhance
             class="form-crear"
         >
             <label>
@@ -112,10 +129,10 @@
 
 {#if editar}
 <div class="seccion-editar">
-    <form action="?/editar" method="POST" class="form-crear">
+    <form action="?/editar" method="POST" use:enhance class="form-crear">
         <label>
             Nuevo nombre del equipo:
-            <input name="nuevo_nombre" autocomplete="off" value={data.equipo.nombre} />
+            <input name="nuevo_nombre" autocomplete="off" value={data.equipo.nombre} required />
         </label>
         <button class="form-crear">Actualizar nombre</button>
     </form>
@@ -191,8 +208,7 @@
     .seccion-editar {
         margin: 20px 0;
         padding: 20px;
-        background: #fff3cd;
+        background: rgb(44, 43, 43);
         border-radius: 8px;
-        border: 1px solid #ffeaa7;
     }
 </style>
