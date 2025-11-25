@@ -99,9 +99,7 @@
         <form
             method="POST"
             action="?/create"
-            use:enhance={() => {
-                mostrarBannerIntegranteCreado();
-            }}
+            use:enhance
             class="form-crear"
         >
             <label>
