@@ -1,46 +1,64 @@
-import { error } from '@sveltejs/kit';
+import { error, fail } from '@sveltejs/kit';
+import { PUBLIC_API_URL } from '$env/static/public';
 
 export async function load() {
-    let url = new URL('http://localhost:8000/api/equipo/')
-    const response = await fetch(url);
+    const response = await fetch(`${PUBLIC_API_URL}/equipo/`);
     if (!response.ok) {
-        error(`Response status: ${response.status}`);
+        error(response.status, 'Error al cargar equipos');
     }
 
     let equipos = await response.json();
-
-    return {
-        equipos: equipos
-    };
+    return { equipos };
 }
 
 export const actions = {
-    create: async ({ cookies, request }) => {
-        const data = await request.formData();
+    create: async ({ request }) => {
+        const formData = await request.formData();
+        const nombre = formData.get('nombre')?.trim();
 
-        let url = new URL('http://localhost:8000/api/equipo/')
-        const response = await fetch(url, {
+        if (!nombre) {
+            return fail(400, { 
+                error: 'El nombre del equipo es requerido' 
+            });
+        }
+
+        const response = await fetch(`${PUBLIC_API_URL}/equipo/`, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ nombre: data.get("nombre") })
+            headers: { 
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+            },
+            body: JSON.stringify({ nombre })
         });
 
         if (!response.ok) {
-            error(`Response status: ${response.status}`);
+            const errorData = await response.json().catch(() => null);
+            
+            if (response.status === 400) {
+                return fail(400, { 
+                    error: errorData?.detail || 'El equipo ya existe' 
+                });
+            }
+            
+            return fail(response.status, { 
+                error: errorData?.detail || 'Error al crear el equipo' 
+            });
         }
+        return { success: true };
     },
+    
     eliminar: async ({ request }) => {
-        const data = await request.formData();
+        const formData = await request.formData();
+        const id = formData.get('id');
 
-        let url = new URL(`http://localhost:8000/api/equipo/${data.get('id')}`)
-
-        const response = await fetch(url, {
-            method: 'DELETE',
-            headers: { 'Content-Type': 'application/json' }
+        const response = await fetch(`${PUBLIC_API_URL}/equipo/${id}`, {
+            method: 'DELETE'
         });
-        if (!response.ok) {
-            error(response.status, 'Algo falló');
-        }
-    },
 
-}
+        if (!response.ok) {
+            return fail(response.status, {
+                error: 'Error al eliminar el equipo'
+            });
+        }
+    }
+};
